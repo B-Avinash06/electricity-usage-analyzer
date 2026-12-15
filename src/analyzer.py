@@ -35,6 +35,37 @@ def analyze_data(df):
     print(f"Highest Consumption Month: {highest_month}")
 
 
+def visualize_data(df):
+    """Visualize monthly electricity consumption."""
+
+    import matplotlib.pyplot as plt
+
+    # Highlight the month with the highest consumption
+    highest_consumption = df["Units_Consumed"].max()
+
+    colors = [
+        "orange" if value == highest_consumption else "skyblue"
+        for value in df["Units_Consumed"]
+    ]
+
+    plt.figure(figsize=(10, 5))
+
+    plt.bar(
+        df["Month"],
+        df["Units_Consumed"],
+        color=colors
+    )
+
+    plt.title("Monthly Electricity Consumption")
+    plt.xlabel("Month")
+    plt.ylabel("Electricity Consumption (kWh)")
+
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+
+    plt.show()
+
+
 if __name__ == "__main__":
     df = load_data()
 
@@ -42,3 +73,4 @@ if __name__ == "__main__":
     print(df)
 
     analyze_data(df)
+    visualize_data(df)
