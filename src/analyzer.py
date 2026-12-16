@@ -1,7 +1,7 @@
 
 import pandas as pd
 from pathlib import Path
-
+from sklearn.linear_model import LinearRegression
 
 # Get the project directory
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -64,13 +64,28 @@ def visualize_data(df):
     plt.tight_layout()
 
     plt.show()
+def predict_consumption(df):
+    """Predict electricity consumption using Linear Regression."""
 
+    X = [[i] for i in range(1, len(df) + 1)]
+    y = df["Units_Consumed"]
+
+    model = LinearRegression()
+    model.fit(X, y)
+
+    
+    next_month = len(df) + 1
+    prediction = model.predict([[next_month]])
+
+
+    print("\nElectricity Consumption Prediction")
+    print("----------------------------------")
+    print(f"Predicted July Consumption: {prediction[0]:.2f} kWh")
 
 if __name__ == "__main__":
     df = load_data()
-
     print("Electricity Consumption Data:")
     print(df)
-
     analyze_data(df)
     visualize_data(df)
+    predict_consumption(df)
