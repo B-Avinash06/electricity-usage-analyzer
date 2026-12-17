@@ -2,6 +2,8 @@
 import pandas as pd
 from pathlib import Path
 from sklearn.linear_model import LinearRegression
+import calendar
+from sklearn.metrics import mean_absolute_error, r2_score
 
 # Get the project directory
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -64,8 +66,10 @@ def visualize_data(df):
     plt.tight_layout()
 
     plt.show()
+
+
 def predict_consumption(df):
-    """Predict electricity consumption using Linear Regression."""
+    """Predict electricity consumption for the next 3 months."""
 
     X = [[i] for i in range(1, len(df) + 1)]
     y = df["Units_Consumed"]
@@ -73,19 +77,55 @@ def predict_consumption(df):
     model = LinearRegression()
     model.fit(X, y)
 
-    
-    next_month = len(df) + 1
-    prediction = model.predict([[next_month]])
+    next_months = [
+        [len(df) + 1],
+        [len(df) + 2],
+        [len(df) + 3]
+    ]
 
+    predictions = model.predict(next_months)
 
     print("\nElectricity Consumption Prediction")
     print("----------------------------------")
-    print(f"Predicted July Consumption: {prediction[0]:.2f} kWh")
+
+    for i, prediction in enumerate(predictions):
+        month_number = (len(df) + i) % 12 + 1
+        month = calendar.month_name[month_number]
+        print(f"{month}: {prediction:.2f} kWh")
+
+
+def evaluate_model(df):
+    """Evaluate Linear Regression model performance."""
+
+    X = [[i] for i in range(1, len(df) + 1)]
+    y = df["Units_Consumed"]
+
+    model = LinearRegression()
+    model.fit(X, y)
+
+    predictions = model.predict(X)
+
+    mae = mean_absolute_error(y, predictions)
+    r2 = r2_score(y, predictions)
+
+    print("\nModel Evaluation")
+    print("----------------")
+    print(f"Mean Absolute Error (MAE): {mae:.2f}")
+    print(f"R2 Score: {r2:.2f}")
+
+
+
+
+
+
 
 if __name__ == "__main__":
     df = load_data()
+
     print("Electricity Consumption Data:")
     print(df)
+
     analyze_data(df)
     visualize_data(df)
     predict_consumption(df)
+    evaluate_model(df)
