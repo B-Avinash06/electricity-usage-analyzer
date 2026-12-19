@@ -115,3 +115,9 @@ The project uses a sample dataset containing 24 months of electricity consumptio
 **B Avinash**
 
 GitHub: [B-Avinash06](https://github.com/B-Avinash06)
+
+## Current Development
+
+Core Python and Machine Learning implementation completed.
+
+Next Step: Developing an interactive Streamlit dashboard to make the project accessible through a web browser.
