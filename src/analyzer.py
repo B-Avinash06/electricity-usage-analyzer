@@ -7,6 +7,15 @@ import calendar
 import matplotlib.pyplot as plt
 import numpy as np
 
+def show_project_info():
+    print("\n===== Electricity Usage Analyzer =====")
+    print("Language: Python")
+    print("ML Algorithm: Linear Regression")
+    print("Dataset: 24 months of sample data")
+    print("Status: Model development completed")
+
+
+
 
 # Get the project directory
 BASE_DIR = Path(__file__).resolve().parents[1]
@@ -242,6 +251,7 @@ def compare_models(df):
 
 if __name__ == "__main__":
     df = load_data()
+    show_project_info()
 
     print("Electricity Consumption Data:")
     print(df)
