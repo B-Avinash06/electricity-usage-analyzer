@@ -1,28 +1,31 @@
-# Electricity Usage Analyzer
+# ⚡ Electricity Usage Analyzer
 
-A Python-based electricity consumption analysis and prediction system that uses Machine Learning to analyze historical electricity usage, visualize consumption patterns, and predict future electricity consumption.
+A Python-based electricity consumption analysis and prediction system built using Machine Learning and Streamlit.
 
-## Features
+This project analyzes historical electricity consumption, identifies usage patterns, classifies consumption levels, and predicts future electricity usage through an interactive dashboard.
 
-- Load electricity consumption data using Pandas.
-- Calculate total, average, and highest electricity consumption.
-- Visualize monthly electricity consumption using Matplotlib.
-- Predict electricity consumption for the next three months using Linear Regression.
-- Evaluate model performance using Mean Absolute Error (MAE) and R² Score.
-- Apply cyclical feature engineering using sine and cosine transformations.
-- Compare models with and without cyclical encoding.
-- Visualize actual vs predicted electricity consumption.
+## 🚀 Features
 
-## Technologies Used
+- **Consumption Analysis:** Calculates total, average, and highest electricity consumption.
+- **Data Visualization:** Displays monthly electricity consumption using bar and line charts.
+- **Consumption Classification:** Categorizes electricity usage into Low, Moderate, and High.
+- **Interactive Filtering:** Filters electricity records based on consumption levels.
+- **Machine Learning Prediction:** Uses Linear Regression to forecast electricity consumption for the next three months.
+- **Model Evaluation:** Evaluates predictions using Mean Absolute Error (MAE) and R² Score.
+- **Interactive Dashboard:** Provides a multi-page dashboard using Streamlit.
+- **CSV Downloads:** Allows users to download complete and filtered datasets.
+
+## 🛠️ Technologies Used
 
 - Python
 - Pandas
 - NumPy
-- Matplotlib
 - Scikit-learn
-- Linear Regression
+- Streamlit
+- Matplotlib
+- Git and GitHub
 
-## Project Structure
+## 📂 Project Structure
 
 ```text
 electricity-usage-analyzer/
@@ -30,94 +33,104 @@ electricity-usage-analyzer/
 ├── data/
 │   └── electricity_data.csv
 │
-├── notebooks/
-│
 ├── src/
 │   ├── __init__.py
 │   └── analyzer.py
 │
-├── .gitignore
-├── LICENSE
-├── README.md
-└── requirements.txt
+├── app.py
+├── requirements.txt
+└── README.md
 ```
 
-## Installation and Setup
+## ⚙️ Installation and Setup
 
-1. Clone the repository:
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/B-Avinash06/electricity-usage-analyzer.git
 ```
 
-2. Navigate to the project directory:
+### 2. Navigate to the Project Folder
 
 ```bash
 cd electricity-usage-analyzer
 ```
 
-3. Create a virtual environment:
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-4. Activate the virtual environment (Git Bash):
+### 4. Activate the Virtual Environment
+
+For Git Bash on Windows:
 
 ```bash
 source .venv/Scripts/activate
 ```
 
-5. Install the required dependencies:
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run the Project
+### 6. Run the Streamlit Dashboard
 
 ```bash
-python src/analyzer.py
+streamlit run app.py
 ```
 
-## Machine Learning Approach
+The application will open in your browser at:
 
-The project uses Linear Regression to predict future electricity consumption.
+`http://localhost:8501`
 
-Feature engineering includes:
+## 🤖 Machine Learning Approach
 
-- Time Index: Represents the chronological order of observations.
-- Month Sine: Captures the cyclical nature of months.
-- Month Cosine: Complements the sine feature to represent the yearly cycle.
+The project uses **Linear Regression** to predict future electricity consumption.
+
+The model uses the following input features:
+
+- Time Index
+- Month Number
+- Month Sin
+- Month Cos
+
+Cyclical month features help represent seasonal patterns in electricity consumption.
 
 Model performance is evaluated using:
 
-- MAE (Mean Absolute Error)
+- Mean Absolute Error (MAE)
 - R² Score
 
-The project also compares the performance of models with and without cyclical feature encoding.
+## 📊 Dashboard Pages
 
-## Dataset
+1. **Overview** – Consumption statistics, charts and recent records.
+2. **Consumption Analysis** – Consumption classification, filtering and category distribution.
+3. **ML Predictions** – Three-month electricity consumption forecasting.
+4. **Model Performance** – Model evaluation and actual-versus-predicted comparison.
 
-The project uses a sample dataset containing 24 months of electricity consumption values.
+## 📌 Dataset Note
 
-**Note:** The current dataset contains synthetic sample values for educational purposes and does not represent actual electricity meter readings.
+The included dataset contains illustrative sample electricity consumption values. It is intended for demonstrating data analysis and machine learning functionality, not for representing actual electricity meter readings.
 
-## Future Improvements
+## 🔮 Future Improvements
 
-- Use real-world electricity consumption data.
-- Explore advanced time-series forecasting models.
-- Improve prediction accuracy using more historical data.
-- Develop an interactive dashboard.
+- Deploy the dashboard online.
+- Allow users to upload their own electricity consumption datasets.
+- Improve prediction accuracy using additional historical data and machine learning models.
+- Add more interactive visualizations.
+- Develop personalized electricity-saving recommendations.
 
-## Author
+## 👨‍💻 Author
 
-**B Avinash**
+**B. Avinash**
+
+AI & ML Student | Generative AI Enthusiast | Python Developer
 
 GitHub: [B-Avinash06](https://github.com/B-Avinash06)
 
-## Current Development
+---
 
-Core Python and Machine Learning implementation completed.
-
-Next Step: Developing an interactive Streamlit dashboard to make the project accessible through a web browser.
+⭐ If you find this project interesting, consider giving the repository a star!
