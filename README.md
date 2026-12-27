@@ -4,7 +4,13 @@ A Python-based electricity consumption analysis and prediction system built usin
 
 This project analyzes historical electricity consumption, identifies usage patterns, classifies consumption levels, and predicts future electricity usage through an interactive dashboard.
 
-## 🚀 Features
+## 🚀 Live Demo
+
+**Try the application online:**
+
+[⚡ Electricity Usage Analyzer – Live Dashboard](https://electricity-usage-analyzer-qfqdhpa3lbsf3w9xzcvr5a.streamlit.app/)
+
+## ✨ Features
 
 - **Consumption Analysis:** Calculates total, average, and highest electricity consumption.
 - **Data Visualization:** Displays monthly electricity consumption using bar and line charts.
@@ -106,10 +112,12 @@ Model performance is evaluated using:
 
 ## 📊 Dashboard Pages
 
-1. **Overview** – Consumption statistics, charts and recent records.
-2. **Consumption Analysis** – Consumption classification, filtering and category distribution.
-3. **ML Predictions** – Three-month electricity consumption forecasting.
-4. **Model Performance** – Model evaluation and actual-versus-predicted comparison.
+The application contains four interactive pages:
+
+1. **Overview:** Displays consumption statistics, charts, and recent records.
+2. **Consumption Analysis:** Provides consumption classification, filtering, and category distribution.
+3. **ML Predictions:** Forecasts electricity consumption for the next three months.
+4. **Model Performance:** Displays model evaluation metrics and actual-versus-predicted comparisons.
 
 ## 📌 Dataset Note
 
@@ -117,11 +125,11 @@ The included dataset contains illustrative sample electricity consumption values
 
 ## 🔮 Future Improvements
 
-- Deploy the dashboard online.
 - Allow users to upload their own electricity consumption datasets.
 - Improve prediction accuracy using additional historical data and machine learning models.
 - Add more interactive visualizations.
 - Develop personalized electricity-saving recommendations.
+- Explore advanced forecasting algorithms.
 
 ## 👨‍💻 Author
 
